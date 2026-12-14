@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mealy Machine Lexical Analyzer</title>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a73e8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3EM%3C/text%3E%3C/svg%3E"
+    />
+
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #1a73e8;
+        --err-bg: #fef2f2;
+        --err-text: #b91c1c;
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 2rem;
+      }
+      .container {
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+        margin: 0 0 0.25rem;
+      }
+      p.sub {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0 0 1rem;
+      }
+      input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        font-family: ui-monospace, monospace;
+        font-size: 1.05rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+      button {
+        background: #eff6ff;
+        color: var(--accent);
+        border: 1px solid #bfdbfe;
+        border-radius: 6px;
+        padding: 0.35rem 0.7rem;
+        font-size: 0.82rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #dbeafe;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.5rem 0.6rem;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      tr.error-row {
+        background: var(--err-bg);
+        color: var(--err-text);
+      }
+      @media (max-width: 768px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Error-Recovering Mealy Machine Lexical Analyzer</h1>
+        <p class="sub">
+          6-Tuple Transducer M = (Q, Σ, Γ, δ, λ, q0) • Maximal-Munch Lookahead •
+          Θ(n) Time
+        </p>
+        <input
+          id="expr-input"
+          type="text"
+          value="1.25e-10 ** 2 + 12.34.56 @ 4"
+          aria-label="Arithmetic expression"
+        />
+        <div class="presets">
+          <button data-preset="42 + 3.14">Valid Standard</button>
+          <button data-preset="2***3 // 4">Maximal-Munch (*** & //)</button>
+          <button data-preset="6.022E+23 * 1.25e-10">
+            Scientific Notation
+          </button>
+          <button data-preset="3.14.15 + 2e * (9 # 1)">
+            Multi-Error Panic Recovery
+          </button>
+        </div>
+        <p
+          id="scan-summary"
+          class="sub"
+          style="margin-top: 0.75rem; margin-bottom: 0"
+        ></p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2 style="font-size: 1.05rem; margin-top: 0">
+            Emitted Token Tuples
+          </h2>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>TokenType</th>
+                <th>Lexeme</th>
+                <th>Span</th>
+              </tr>
+            </thead>
+            <tbody id="token-table-body"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2 style="font-size: 1.05rem; margin-top: 0">
+            Mealy State Transition Trace
+          </h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>From</th>
+                <th>Input</th>
+                <th>Transition</th>
+                <th>Action (λ)</th>
+              </tr>
+            </thead>
+            <tbody id="trace-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/ui-controler.js"></script>
+  </body>
+</html>

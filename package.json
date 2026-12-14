@@ -1,0 +1,15 @@
+{
+  "name": "maximal-munch-mealy-machine",
+  "version": "1.0.0",
+  "description": "Maximal-Munch Lexical Analysis of Extended Arithmetic Expressions Using an Error-Recovering Mealy Machine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^7.2.4"
+  }
+}
